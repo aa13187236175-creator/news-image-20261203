@@ -54,6 +54,9 @@ def main() -> int:
     shutil.copyfile(src, dst)
 
     data = open(dst, "rb").read()
+    if data != open(src, "rb").read():
+        print("entry.png: copied file differs from the committed image", file=sys.stderr)
+        return 1
     size = png_size(data) or jpeg_size(data)
     if size is None:
         print("entry.png: not a PNG or JPEG image", file=sys.stderr)
